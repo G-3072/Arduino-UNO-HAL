@@ -60,7 +60,7 @@
                 "-b",
                 "115200",
                 "-U",
-                "flash:w:/Users/gasc/dev/Arduino-UNO-HAL/build/main/Arduino-Hal.hex:i"
+                "flash:w:/Users/gasc/dev/Arduino-UNO-HAL/build/tests/main/arduin-hal-testing.hex:i"
             ],
             "dependsOn":"buildProject"
         },

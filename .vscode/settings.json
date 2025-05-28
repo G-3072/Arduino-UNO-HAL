@@ -21,7 +21,7 @@
         {
             "label": "Arduino: Upload mac",
             "alignment": "left",
-            "task": "build and upload from mac",
+            "task": "upload mac",
         }
     ],
     "files.associations": {
