@@ -2,7 +2,7 @@
 #include <uart.h>
 #include <util/delay.h>
 
-void main(void){
+int main(void){
     
     UART_init(9600, 8, DISABLED_PARITY, 1);
 

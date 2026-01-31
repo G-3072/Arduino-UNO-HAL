@@ -92,11 +92,6 @@ inline void UART_disableRx(void){
 
 void UART_sendChar(uint8_t Character){
     while(!(UCSR0A & (1<<5)));
-    if (Character & (1<<8)){
-        UCSR0B |= (1<<0);
-    }else{
-        UCSR0B &= (1<<0);
-    }
     UDR0 = Character;
 }
 void UART_send(uint8_t *txBuffer){
