@@ -1,11 +1,19 @@
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.14 FATAL_ERROR)
 
-option(BUILD_TESTS "build test functions" OFF)
+project(arduino-startup-test VERSION 1.0 LANGUAGES ASM)
 
-project(Arduino-HAL VERSION 1.0 LANGUAGES C)
+add_executable(${PROJECT_NAME})
 
-add_subdirectory(HAL)
+message(STATUS ${CMAKE_VERSION})
 
-if (BUILD_TESTS)
-    add_subdirectory(tests)
-endif()
+include(cmake/avr-gcc.cmake)
+
+target_sources(${PROJECT_NAME} PRIVATE
+    src/main.s
+    src/atmega328p_startup.s
+)
+
+add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
+    COMMAND avr-objcopy -O ihex $<TARGET_FILE:${PROJECT_NAME}> ${PROJECT_NAME}.hex
+    COMMENT "Generating HEX file"
+)
